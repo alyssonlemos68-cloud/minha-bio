@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alysson | Bio</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html { height: 100%; background: #000; font-family: 'Courier New', Courier, monospace; color: #fff; overflow: hidden; }
+
+        /* TELA PRETA DE ENTRADA */
+        #overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 100;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: opacity 2s ease, visibility 2s ease;
+        }
+        #overlay.fade-out { opacity: 0; visibility: hidden; }
+
+        .btn-abrir {
+            letter-spacing: 8px; font-size: 14px; color: #fff;
+            border: 1px solid rgba(255,255,255,0.3); padding: 15px 40px;
+            transition: 0.5s; background: transparent;
+        }
+        .btn-abrir:hover { background: #fff; color: #000; box-shadow: 0 0 20px #fff; }
+
+        /* FUNDO */
+        .background-media {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://googleusercontent.com/profile/picture/0') no-repeat center center;
+            background-size: cover;
+            filter: brightness(0.3) contrast(1.2);
+            z-index: -1;
+        }
+
+        /* CONTEÚDO CENTRAL */
+        .main-content {
+            height: 100vh; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; text-align: center;
+            padding: 20px;
+        }
+
+        .profile-img {
+            width: 130px; height: 130px; border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.2); margin-bottom: 25px;
+            object-fit: cover;
+        }
+
+        .name { font-size: 22px; letter-spacing: 8px; margin-bottom: 20px; font-weight: bold; text-transform: uppercase; }
+        
+        .bio { 
+            font-size: 12px; max-width: 450px; opacity: 0.8; 
+            line-height: 1.8; letter-spacing: 2px; text-transform: uppercase;
+        }
+
+        /* BOTÕES REDES SOCIAIS */
+        .social-icons { margin-top: 45px; display: flex; gap: 20px; }
+        .social-icons a { 
+            color: #fff; text-decoration: none; font-size: 10px; 
+            border: 1px solid rgba(255,255,255,0.3); padding: 12px 30px; 
+            transition: 0.4s; text-transform: uppercase; letter-spacing: 2px;
+        }
+        .social-icons a:hover { background: #fff; color: #000; box-shadow: 0 0 15px #fff; }
+
+    </style>
+</head>
+<body>
+
+    <div id="overlay" onclick="iniciar()">
+        <div class="btn-abrir">ABRIR</div>
+    </div>
+
+    <div class="background-media"></div>
+
+    <div class="main-content">
+        <img src="perfil.jpg" class="profile-img" alt="">
+        
+        <h1 class="name">ALYSSON</h1>
+        <p class="bio">
+            I AM NOT EVEN CLOSE TO THE MAN I WANT TO BE.<br>
+            BUT I AM VERY FAR FROM THE PERSON I ONCE WAS.
+        </p>
+
+        <div class="social-icons">
+            <a href="https://www.instagram.com/alyssonlem0s" target="_blank">Instagram</a>
+            <a href="https://www.tiktok.com/@alyssonmca" target="_blank">TikTok</a>
+        </div>
+    </div>
+
+    <audio id="musica" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function iniciar() {
+            document.getElementById('overlay').classList.add('fade-out');
+            var audio = document.getElementById('musica');
+            audio.play();
+        }
+    </script>
+
+</body>
+</html>
